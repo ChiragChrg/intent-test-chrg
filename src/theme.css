@@ -1,0 +1,83 @@
+/* Theme from .oriv/artifacts/astrologer-chat.html */
+:root {
+  color-scheme: light;
+  --bg: #f6f3fb;
+  --panel: #ffffff;
+  --text: #1f1a2e;
+  --muted: #6b6380;
+  --line: #e2dcef;
+  --accent: #7b5cd6;
+  --accent-2: #c9a227;
+  --bubble-ai: #efe9fb;
+  --bubble-me: #7b5cd6;
+  --bubble-me-text: #fff;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #120f1c;
+  --panel: #1c1829;
+  --text: #ece8f6;
+  --muted: #a49cbb;
+  --line: #2f2942;
+  --accent: #9d82f0;
+  --accent-2: #e3c35a;
+  --bubble-ai: #262036;
+  --bubble-me: #6a4fc4;
+  --bubble-me-text: #fff;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+button, input { font: inherit; color: inherit; }
+
+.page { min-height: 100%; display: flex; justify-content: center; padding: 24px; }
+.app {
+  width: 100%; max-width: 560px; height: calc(100vh - 48px); min-height: 520px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+@media (max-width: 600px) {
+  .page { padding: 0; }
+  .app { height: 100vh; border-radius: 0; border: 0; }
+}
+
+header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+header .logo { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; color: #fff; flex: none; }
+header b { font-size: 16px; }
+header .sub { font-size: 12px; color: var(--muted); }
+header .sign { margin-left: auto; font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.reset { font-size: 12px; color: var(--muted); text-decoration: underline; margin-left: 8px; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.m { max-width: 82%; padding: 10px 13px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai { background: var(--bubble-ai); border-top-left-radius: 4px; align-self: flex-start; }
+.me { background: var(--bubble-me); color: var(--bubble-me-text); align-self: flex-end; border-top-right-radius: 4px; }
+.typing { color: var(--muted); font-size: 13px; font-style: italic; }
+.err { font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; padding: 8px 12px; align-self: flex-start; }
+.err button { color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 10px; }
+.pick { display: flex; gap: 6px; flex-wrap: wrap; margin: -4px 0 0 0; }
+.chip { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
+.chip:hover:not(:disabled) { background: var(--bubble-ai); }
+.chip:disabled { opacity: 0.5; cursor: default; }
+
+.input { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.input input { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: transparent; }
+.input input::placeholder { color: var(--muted); }
+.btn { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 9px 16px; font-weight: 600; cursor: pointer; }
+.btn:disabled { opacity: 0.55; cursor: default; }
+
+.form { padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: center; }
+.form h2 { margin: 0; font-size: 20px; text-align: center; }
+.form p { margin: 0; text-align: center; color: var(--muted); }
+.form label { font-size: 13px; font-weight: 600; display: block; }
+.form .field { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; margin-top: 4px; background: transparent; }
+.found { text-align: center; font-size: 14px; color: var(--accent-2); font-weight: 600; min-height: 1.55em; }
+.note { font-size: 12px; }

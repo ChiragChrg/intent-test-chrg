@@ -1,0 +1,10 @@
+{
+  "runtime": "1.0.0-alpha.1",
+  "protocol": 1,
+  "binaries": {
+    "windows-x64": {
+      "sha256": "227445d68e21b024a88d772e7055de81d61f710aa3958ebbc64484f892a2a114",
+      "url": ""
+    }
+  }
+}

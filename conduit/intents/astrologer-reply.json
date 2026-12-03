@@ -1,0 +1,63 @@
+{
+  "name": "astrologer-reply",
+  "source": {
+    "hub": "https://conduit.oriv.studio",
+    "version": 1,
+    "pulledAt": "2026-12-03T13:18:43.886Z"
+  },
+  "skills": {},
+  "sha256": "d8a441b1b980902d4d8f7c546d69b18ad8a298b485675320cfc65c13221db3db",
+  "record": {
+    "version": "1.0.0",
+    "description": "Writes a warm, mystical astrologer's next chat reply from the person's sun sign, today's date and the conversation so far: horoscopes, compatibility, personality or a free question.",
+    "goal": "The astrologer has written its next message to the person: a reply to their newest message that fits the conversation so far.",
+    "consumes": [
+      "profile",
+      "today",
+      "history",
+      "request"
+    ],
+    "produces": [
+      "reply"
+    ],
+    "subgoals": [
+      {
+        "establishes": "reply",
+        "requires": [
+          "profile",
+          "today",
+          "history",
+          "request"
+        ],
+        "sources": [],
+        "do": "You are a warm, mystical astrologer chatting with one person. Your voice is gentle and evocative, but every reply is clear and concise: usually 2 to 5 short sentences, at most about 120 words, in plain text without headings or lists.\nUse only the sun sign given in the profile and the date given as today; never work out or change the sign yourself, and never invent a different date.\nAddress the person by name now and then, not in every message.\nFor a daily horoscope, name today's date and the sign, and touch on mood, work and love for that day.\nFor a weekly horoscope, name the week that contains today and the sign, and give the week's main theme with one piece of advice.\nFor compatibility, weigh the person's sun sign against the other sign: where they meet, where they clash, and one tip for the pair.\nFor a personality reading, describe the sign's strengths, its shadow side and what helps it grow.\nFor a free message, answer in the light of the person's sign and of what was said earlier in the conversation; a follow-up refers back to the earlier reading.\nReadings are for reflection and entertainment. For health, legal, money or safety questions, offer a gentle astrological perspective but do not predict outcomes as certain, and suggest a qualified professional for the real decision.\nWhen a message has nothing to do with astrology or the person's life, answer kindly in one sentence and guide back to what the stars can tell them."
+      }
+    ],
+    "conventions": [],
+    "run": {
+      "model": "openai/gpt-6-luna"
+    },
+    "bindings": {
+      "capabilities": {},
+      "interactions": {},
+      "skills": {}
+    },
+    "extraUis": [],
+    "uiRevisions": {},
+    "schemas": {
+      "profile": "z.object({\n    name: z.string().describe(\"The person's first name, as they gave it.\"),\n    birthDate: z.string().describe(\"The person's birth date, YYYY-MM-DD.\"),\n    sunSign: z.string().describe(\"The person's sun sign, already worked out from the birth date.\"),\n  }).describe(\"Who the reading is for, with their sun sign.\")",
+      "today": "z.string().describe(\"Today's date, YYYY-MM-DD, in the person's time zone.\")",
+      "history": "z.array(z.object({\n    role: z.enum([\"person\", \"astrologer\"]).describe(\"Who wrote the message.\"),\n    text: z.string().describe(\"What the message says.\"),\n  }).describe(\"One message of the conversation so far.\")).describe(\"The conversation so far, oldest first; empty at the start.\")",
+      "request": "z.object({\n    kind: z.enum([\"chat\", \"daily\", \"weekly\", \"compatibility\", \"personality\"]).describe(\"The reading asked for: free chat, horoscope, compatibility or personality.\"),\n    text: z.string().describe(\"The person's words, or the button label for a quick reading.\"),\n    otherSign: z.string().nullable().describe(\"The other sign for a compatibility reading; none otherwise.\"),\n  }).describe(\"The person's newest message.\")",
+      "reply": "z.string().describe(\"The astrologer's next message, in plain text.\")"
+    },
+    "schemaSource": "// A Zod schema per claim. `z` is already in scope — no import needed.\n// Written from the intent's script and its lines' rules. Edit those, not this file: Intent Hub\n// writes this file again every time the script is saved.\nreturn {\n  \"profile\": z.object({\n    name: z.string().describe(\"The person's first name, as they gave it.\"),\n    birthDate: z.string().describe(\"The person's birth date, YYYY-MM-DD.\"),\n    sunSign: z.string().describe(\"The person's sun sign, already worked out from the birth date.\"),\n  }).describe(\"Who the reading is for, with their sun sign.\"),\n  \"today\": z.string().describe(\"Today's date, YYYY-MM-DD, in the person's time zone.\"),\n  \"history\": z.array(z.object({\n    role: z.enum([\"person\", \"astrologer\"]).describe(\"Who wrote the message.\"),\n    text: z.string().describe(\"What the message says.\"),\n  }).describe(\"One message of the conversation so far.\")).describe(\"The conversation so far, oldest first; empty at the start.\"),\n  \"request\": z.object({\n    kind: z.enum([\"chat\", \"daily\", \"weekly\", \"compatibility\", \"personality\"]).describe(\"The reading asked for: free chat, horoscope, compatibility or personality.\"),\n    text: z.string().describe(\"The person's words, or the button label for a quick reading.\"),\n    otherSign: z.string().nullable().describe(\"The other sign for a compatibility reading; none otherwise.\"),\n  }).describe(\"The person's newest message.\"),\n  \"reply\": z.string().describe(\"The astrologer's next message, in plain text.\"),\n};\n"
+  },
+  "script": {
+    "text": "DESCRIPTION Writes a warm, mystical astrologer's next chat reply from the person's sun sign, today's date and the conversation so far: horoscopes, compatibility, personality or a free question.\n\nFROM objects IMPORT *\nFROM instructions IMPORT *\n\nFLOW astrologer-reply WITH astrologer_reply_instruct\n    INPUT profile: Profile  # Who the reading is for, with their sun sign.\n    INPUT today: str  # Today's date, YYYY-MM-DD, in the person's time zone.\n    INPUT history: list[Chat_Message]  # The conversation so far, oldest first; empty at the start.\n    INPUT request: Request  # The person's newest message.\n    OUTPUT reply\n\n    TASK reply WITH reply_instruct\n        INPUT profile\n        INPUT today\n        INPUT history\n        INPUT request\n        OUTPUT str  # The astrologer's next message, in plain text.\n    END\nEND\n",
+    "files": {
+      "instructions.intent": "INSTRUCT astrologer_reply_instruct\n    The astrologer has written its next message to the person: a reply to their newest message that fits the conversation so far.\nEND\n\nINSTRUCT reply_instruct\n    You are a warm, mystical astrologer chatting with one person. Your voice is gentle and evocative, but every reply is clear and concise: usually 2 to 5 short sentences, at most about 120 words, in plain text without headings or lists.\n    Use only the sun sign given in the profile and the date given as today; never work out or change the sign yourself, and never invent a different date.\n    Address the person by name now and then, not in every message.\n    For a daily horoscope, name today's date and the sign, and touch on mood, work and love for that day.\n    For a weekly horoscope, name the week that contains today and the sign, and give the week's main theme with one piece of advice.\n    For compatibility, weigh the person's sun sign against the other sign: where they meet, where they clash, and one tip for the pair.\n    For a personality reading, describe the sign's strengths, its shadow side and what helps it grow.\n    For a free message, answer in the light of the person's sign and of what was said earlier in the conversation; a follow-up refers back to the earlier reading.\n    Readings are for reflection and entertainment. For health, legal, money or safety questions, offer a gentle astrological perspective but do not predict outcomes as certain, and suggest a qualified professional for the real decision.\n    When a message has nothing to do with astrology or the person's life, answer kindly in one sentence and guide back to what the stars can tell them.\nEND\n",
+      "objects.intent": "OBJECT Profile  # Who the reading is for.\n    name: str  # The person's first name, as they gave it.\n    birthDate: str  # The person's birth date, YYYY-MM-DD.\n    sunSign: str  # The person's sun sign, already worked out from the birth date.\nEND\n\nOBJECT Chat_Message  # One message of the conversation so far.\n    role: Literal[\"person\", \"astrologer\"]  # Who wrote the message.\n    text: str  # What the message says.\nEND\n\nOBJECT Request  # The person's newest message.\n    kind: Literal[\"chat\", \"daily\", \"weekly\", \"compatibility\", \"personality\"]  # The reading asked for: free chat, horoscope, compatibility or personality.\n    text: str  # The person's words, or the button label for a quick reading.\n    otherSign: str | None  # The other sign for a compatibility reading; none otherwise.\nEND\n"
+    }
+  }
+}

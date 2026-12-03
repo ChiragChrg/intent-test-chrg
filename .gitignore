@@ -1,3 +1,11 @@
 .oriv/
 node_modules/
 *.log
+dist/
+.env
+
+# conduit runtime (generated, per machine)
+conduit/bin/
+conduit/intents.pack.js
+conduit/.lock
+conduit/.eval/

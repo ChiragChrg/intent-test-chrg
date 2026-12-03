@@ -1,0 +1,45 @@
+[
+  {
+    "name": "daily",
+    "seed": {
+      "profile": { "name": "Asha", "birthDate": "1996-08-14", "sunSign": "Leo" },
+      "today": "2026-12-03",
+      "history": [],
+      "request": { "kind": "daily", "text": "Daily horoscope", "otherSign": null }
+    },
+    "turns": { "claims": { "reply": "Today, 3 December, for Leo: the Moon lights your sector of work. Share the bold idea you have kept to yourself before evening." } }
+  },
+  {
+    "name": "compatibility",
+    "seed": {
+      "profile": { "name": "Asha", "birthDate": "1996-08-14", "sunSign": "Leo" },
+      "today": "2026-12-03",
+      "history": [{ "role": "astrologer", "text": "With whom shall I weigh your stars?" }],
+      "request": { "kind": "compatibility", "text": "Love compatibility with Sagittarius", "otherSign": "Sagittarius" }
+    },
+    "turns": { "claims": { "reply": "Leo and Sagittarius are two fires that warm each other: bold, playful and generous. Give each other room to roam and the flame stays bright." } }
+  },
+  {
+    "name": "follow-up",
+    "seed": {
+      "profile": { "name": "Asha", "birthDate": "1996-08-14", "sunSign": "Leo" },
+      "today": "2026-12-03",
+      "history": [
+        { "role": "person", "text": "Daily horoscope" },
+        { "role": "astrologer", "text": "Today, 3 December, for Leo: a bold idea wants to be heard. Share it before evening." }
+      ],
+      "request": { "kind": "chat", "text": "Should I bring it up in tomorrow's meeting?", "otherSign": null }
+    },
+    "turns": { "claims": { "reply": "The stars favour speaking today, Asha, but tomorrow's meeting still carries that glow. Bring the idea with warmth and a clear first step." } }
+  },
+  {
+    "name": "off-topic",
+    "seed": {
+      "profile": { "name": "Ravi", "birthDate": "2000-02-29", "sunSign": "Pisces" },
+      "today": "2026-12-03",
+      "history": [],
+      "request": { "kind": "chat", "text": "What is the capital of France?", "otherSign": null }
+    },
+    "turns": { "claims": { "reply": "That is Paris, dear Pisces, but the stars hold deeper answers for you. Shall I read your day?" } }
+  }
+]
