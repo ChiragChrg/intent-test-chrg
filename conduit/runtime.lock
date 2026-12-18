@@ -3,7 +3,7 @@
   "protocol": 1,
   "binaries": {
     "windows-x64": {
-      "sha256": "227445d68e21b024a88d772e7055de81d61f710aa3958ebbc64484f892a2a114",
+      "sha256": "da78d6973df6cec1316a39917678b94cb3e6f97f6098ab8e4736d428b9cb9688",
       "url": ""
     }
   }

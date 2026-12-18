@@ -36,6 +36,23 @@ export function save(data: Saved, store: KV | null = browser()): void {
   }
 }
 
+export type Theme = "light" | "dark";
+const THEME_KEY = "astrologer-v2-theme";
+
+/** The theme the person chose, or null when they never did (then the device setting applies). */
+export function loadTheme(store: KV | null = browser()): Theme | null {
+  const v = store?.getItem(THEME_KEY);
+  return v === "light" || v === "dark" ? v : null;
+}
+
+export function saveTheme(theme: Theme, store: KV | null = browser()): void {
+  try {
+    store?.setItem(THEME_KEY, theme);
+  } catch {
+    // blocked storage: the theme still changes for this visit
+  }
+}
+
 export function clear(store: KV | null = browser()): void {
   store?.removeItem(KEY);
 }

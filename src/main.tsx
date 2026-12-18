@@ -2,11 +2,13 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { App } from "./App";
+import { loadTheme } from "./storage";
 import "./theme.css";
 
-// Follow the system's light or dark setting.
+// The saved choice wins; otherwise follow the device's light or dark setting.
 const dark = window.matchMedia("(prefers-color-scheme: dark)");
-const applyTheme = () => document.documentElement.setAttribute("data-theme", dark.matches ? "dark" : "light");
+const applyTheme = () =>
+  document.documentElement.setAttribute("data-theme", loadTheme() ?? (dark.matches ? "dark" : "light"));
 applyTheme();
 dark.addEventListener("change", applyTheme);
 

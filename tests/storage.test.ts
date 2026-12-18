@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { clear, load, save } from "../src/storage";
+import { clear, load, loadTheme, save, saveTheme } from "../src/storage";
 
 function memory() {
   const m = new Map<string, string>();
@@ -34,6 +34,16 @@ describe("storage", () => {
     expect(s.raw.size).toBe(0);
     s.setItem("astrologer-v2", JSON.stringify({ profile: { name: "A", birthDate: "1996-02-30" } }));
     expect(load(s)).toBeNull();
+  });
+
+  it("remembers the theme and keeps it when the profile is cleared", () => {
+    const s = memory();
+    expect(loadTheme(s)).toBeNull();
+    saveTheme("light", s);
+    clear(s);
+    expect(loadTheme(s)).toBe("light");
+    s.setItem("astrologer-v2-theme", "purple");
+    expect(loadTheme(s)).toBeNull();
   });
 
   it("skips malformed messages", () => {
